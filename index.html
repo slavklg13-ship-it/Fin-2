@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АльтернативА МИС</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f4f0;--w:#fff;--dk:#1a1a2e;--pr:#2d6a4f;--pr2:#40916c;--ac:#d4a853;--re:#c0392b;--bl:#2980b9;--pu:#8e44ad;--bd:#e0ddd5;--tx:#2c2c2c;--mu:#7a7a7a;--lt:#f0ede6;--r:10px;--sh:0 2px 12px rgba(0,0,0,.08)}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#ccc;border-radius:5px}
+button,input,select,textarea{font-family:inherit}
+#LG{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--dk);z-index:999;transition:.3s}
+#LG.hide{opacity:0;pointer-events:none}
+.lw{width:360px}
+.ll{text-align:center;margin-bottom:28px}
+.ll .lm{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#2d6a4f,#d4a853);display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px}
+.ll h1{color:#fff;font-size:26px;font-weight:300;letter-spacing:1px}
+.ll p{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.lb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:32px}
+.llb{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;margin-top:14px}
+.llb:first-child{margin-top:0}
+.li{display:block;width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:12px 14px;font-size:14px;color:#fff;transition:.15s}
+.li:focus{outline:none;border-color:#40916c;background:rgba(45,106,79,.15)}
+.li::placeholder{color:rgba(255,255,255,.28)}
+.lbtn{display:block;width:100%;margin-top:20px;padding:14px;border-radius:10px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2d6a4f,#40916c);border:none;cursor:pointer;transition:.2s}
+.lbtn:hover{opacity:.9;transform:translateY(-1px)}
+.lerr{background:rgba(192,57,43,.18);border:1px solid rgba(192,57,43,.35);border-radius:7px;padding:9px 13px;font-size:12px;color:#f1948a;margin-top:12px;display:none}
+.lerr.on{display:block}
+.lhint{text-align:center;font-size:11px;color:rgba(255,255,255,.25);margin-top:16px;line-height:2}
+.lhint b{color:rgba(255,255,255,.45);font-family:monospace;font-weight:normal}
+#AP{position:fixed;inset:0;display:flex;opacity:0;pointer-events:none;transition:.3s}
+#AP.show{opacity:1;pointer-events:all}
+#SB{width:216px;flex-shrink:0;background:var(--dk);display:flex;flex-direction:column;overflow-y:auto}
+.sbh{padding:16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sbm{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#2d6a4f,#d4a853);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sbt{color:#fff;font-size:13px;font-weight:600}
+.sbs{padding:12px 10px 4px}
+.sbsl{display:block;font-size:9px;font-weight:800;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:2.5px;padding:0 4px 6px}
+.sbn{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;font-size:12px;color:rgba(255,255,255,.5);cursor:pointer;transition:.12s;user-select:none}
+.sbn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85)}
+.sbn.on{background:rgba(45,106,79,.3);color:#fff}
+.sbn.off{opacity:.22;pointer-events:none}
+.sbni{width:16px;text-align:center;flex-shrink:0;font-size:13px}
+.sbnl{flex:1}
+.sbnc{font-size:10px;font-weight:700;background:var(--pr);color:#fff;padding:1px 6px;border-radius:10px}
+.sbf{margin-top:auto;padding:10px;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.sbu{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06)}
+.sbun{font-size:12px;font-weight:600;color:#fff}
+.sbur{font-size:10px;color:rgba(255,255,255,.38)}
+.sbdot{width:6px;height:6px;border-radius:50%;background:#27ae60;margin-left:auto}
+#TB{height:52px;background:var(--w);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tbs{display:flex;align-items:center;gap:7px;background:var(--lt);border:1px solid var(--bd);border-radius:8px;padding:6px 11px;width:210px}
+.tbs input{background:transparent;border:none;font-size:12px;color:var(--tx);width:100%}
+.tbs input:focus{outline:none}
+.tbs input::placeholder{color:var(--mu)}
+.tbr{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid}
+.tbout{font-size:12px;font-weight:600;padding:5px 11px;border-radius:7px;border:1px solid var(--bd);background:var(--w);color:var(--mu);cursor:pointer;transition:.12s}
+.tbout:hover{border-color:var(--re);color:var(--re)}
+#CT{flex:1;overflow-y:auto;padding:20px;background:var(--bg);min-width:0}
+.pg{display:none}.pg.on{display:block;animation:fu .18s ease}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0}
+.av28{width:28px;height:28px;font-size:10px}.av34{width:34px;height:34px;font-size:12px}.av44{width:44px;height:44px;font-size:14px}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+.cp{padding:18px}
+.st{border-radius:var(--r);padding:18px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.1);color:#fff;transition:.18s}
+.st:hover{transform:translateY(-2px)}
+.st::after{content:'';position:absolute;right:-10px;top:-10px;width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.1)}
+.stv{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+.stl{font-size:11px;opacity:.85;margin-top:8px}
+.sti{position:absolute;right:13px;top:11px;font-size:24px;opacity:.18}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid}
+.bg{background:#f0fdf4;color:#16a34a;border-color:#bbf7d0}
+.bb{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.by{background:#fffbeb;color:#d97706;border-color:#fde68a}
+.br{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.bv{background:#faf5ff;color:#7c3aed;border-color:#e9d5ff}
+.bs{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:8px 12px;font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--lt);background:rgba(245,244,240,.8)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--lt);vertical-align:middle}
+.tbl tbody tr{transition:.1s;cursor:pointer}
+.tbl tbody tr:hover{background:rgba(45,106,79,.04)}
+.tbl tbody tr:last-child td{border:none}
+.ov{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,26,46,.6);align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.ov.open{display:flex;animation:fi .15s ease}
+.modal{background:var(--w);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.18);width:100%;max-height:90vh;overflow-y:auto;animation:si .2s cubic-bezier(.22,1,.36,1)}
+.msm{max-width:420px}.mmd{max-width:560px}.mlg{max-width:680px}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:17px 22px 13px;border-bottom:1px solid var(--lt)}
+.mht{font-size:16px;font-weight:700;color:var(--dk)}
+.mx{width:26px;height:26px;border-radius:7px;border:none;background:transparent;font-size:15px;cursor:pointer;color:var(--mu);display:flex;align-items:center;justify-content:center;transition:.12s}
+.mx:hover{background:var(--lt)}
+.mb{padding:18px 22px 22px}
+.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--lt)}
+.fl{display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1.8px;margin-bottom:5px}
+.fc{width:100%;background:var(--w);border:1px solid var(--bd);border-radius:8px;padding:8px 11px;font-size:13px;color:var(--tx);transition:.15s}
+.fc:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px rgba(45,106,79,.1)}
+.fc::placeholder{color:#bbb}
+select.fc{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer}
+textarea.fc{resize:vertical;min-height:70px;line-height:1.6}
+.fg{margin-bottom:11px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.btn{display:inline-flex;align-items:center;gap:5px;font-weight:600;border-radius:8px;cursor:pointer;transition:.12s;white-space:nowrap;border:none;font-family:inherit;user-select:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.bp{background:var(--pr);color:#fff}.bp:hover:not(:disabled){background:var(--pr2)}
+.bs2{background:var(--w);color:var(--tx);border:1px solid var(--bd)}.bs2:hover:not(:disabled){background:var(--lt)}
+.bd2{background:var(--re);color:#fff}.bd2:hover:not(:disabled){background:#a93226}
+.bg2{background:transparent;color:var(--mu)}.bg2:hover:not(:disabled){background:var(--lt);color:var(--tx)}
+.blg{font-size:13px;padding:9px 16px}.bmd{font-size:12px;padding:7px 13px}.bsm{font-size:11px;padding:5px 10px}.bxs{font-size:10px;padding:3px 8px}
+.sh{font-size:10px;font-weight:800;color:var(--pr);text-transform:uppercase;letter-spacing:2px;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid rgba(45,106,79,.2)}
+.al{display:flex;gap:9px;padding:9px 13px;border-radius:8px;font-size:12px;border:1px solid;margin-bottom:8px;line-height:1.5}
+.alb{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.alg{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.ala{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.alr{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.tabs{display:flex;gap:2px;background:var(--lt);padding:3px;border-radius:8px;width:fit-content;margin-bottom:16px;border:1px solid var(--bd)}
+.tab{padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu);cursor:pointer;transition:.12s}
+.tab.on{background:var(--w);color:var(--pr);box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.empty{display:flex;flex-direction:column;align-items:center;padding:36px 20px;gap:8px}
+.ei{font-size:34px;opacity:.18;margin-bottom:4px}.et{font-size:13px;font-weight:600;color:var(--mu)}.es{font-size:11px;color:#aaa;max-width:200px;text-align:center;line-height:1.6}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:12px}
+.pht{font-size:22px;font-weight:700;color:var(--dk);letter-spacing:-.3px}
+.phs{font-size:12px;color:var(--mu);margin-top:3px}
+.pha{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ptb{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:var(--r);background:linear-gradient(to right,rgba(45,106,79,.06),rgba(212,168,83,.06));border:1px solid rgba(45,106,79,.18);margin-bottom:14px}
+.vas{display:flex;align-items:center;gap:9px;background:#f0fdf4;border-radius:8px;padding:8px 12px;border:1px solid #bbf7d0}
+.vas input[type=range]{flex:1;accent-color:var(--pr)}
+.vasn{font-size:20px;font-weight:800;color:var(--pr);min-width:22px;text-align:center}
+.ck{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;border:1px solid var(--bd);background:var(--lt);cursor:pointer;margin-bottom:5px;font-size:12px;transition:.12s}
+.ck:hover{border-color:var(--pr);background:rgba(45,106,79,.05)}
+.ck input{accent-color:var(--pr);width:14px;height:14px;flex-shrink:0}
+.bch{display:flex;flex-direction:column;gap:9px}
+.bcr{display:flex;align-items:center;gap:9px}
+.bcl{font-size:11px;color:var(--mu);width:100px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bct{flex:1;height:6px;background:var(--lt);border-radius:6px;overflow:hidden}
+.bcf{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--pr),var(--ac));transition:width .8s ease}
+.bcv{font-size:11px;font-weight:700;color:var(--mu);min-width:20px;text-align:right}
+.sgr{display:grid;gap:1px;background:var(--bd)}
+.sgh{background:var(--lt);padding:7px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase}
+.sgh.td{background:rgba(45,106,79,.1);color:var(--pr)}
+.sgt{background:var(--w);padding:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#bbb;min-height:48px;font-family:monospace}
+.sgc{background:var(--w);padding:3px;min-height:48px}
+.apt{font-size:10px;border-radius:5px;padding:4px 6px;margin-bottom:2px;border-left:3px solid;cursor:pointer;line-height:1.4}
+.prot{border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:8px;background:var(--w);transition:.12s}
+.prot:hover{border-color:var(--pr)}
+.gm2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tc{position:fixed;bottom:16px;right:16px;z-index:300;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--w);border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.12);border:1px solid var(--bd);padding:10px 14px;font-size:12px;font-weight:600;color:var(--dk);display:flex;align-items:center;gap:8px;animation:fu .2s ease;max-width:300px;border-left:4px solid var(--pr)}
+.toast.ok{border-left-color:#16a34a}.toast.err{border-left-color:var(--re)}
+@keyframes fu{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes si{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<div id="LG">
+  <div class="lw">
+    <div class="ll"><div class="lm">⚕</div><h1>АльтернативА</h1><p>МИС Клиники</p></div>
+    <div class="lb">
+      <span class="llb">Логин</span>
+      <input type="text" class="li" id="LU" placeholder="Введите логин" autocomplete="username">
+      <span class="llb">Пароль</span>
+      <input type="password" class="li" id="LP" placeholder="Введите пароль" autocomplete="current-password">
+      <div class="lerr" id="LERR">⚠ Неверный логин или пароль</div>
+      <button class="lbtn" id="LBTN" onclick="doLogin()">Войти в систему →</button>
+      <div class="lhint">По умолчанию: <b>director</b> / <b>1234</b><br>или <b>doctor</b> / <b>1234</b> · <b>admin</b> / <b>1234</b></div>
+    </div>
+  </div>
+</div>
+
+<div id="AP">
+  <div id="SB">
+    <div class="sbh"><div class="sbm">⚕</div><span class="sbt">АльтернативА</span></div>
+    <div id="SBNAV"></div>
+    <div class="sbf"><div class="sbu"><div class="av av28" id="SBAV">—</div><div><div class="sbun" id="SBNAME">—</div><div class="sbur" id="SBROLE">—</div></div><div class="sbdot"></div></div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0">
+    <div id="TB">
+      <div class="tbs"><span style="color:#aaa;font-size:12px">🔍</span><input type="text" placeholder="Поиск пациента..." oninput="tbSrch(this.value)"></div>
+      <div style="flex:1"></div>
+      <span class="tbr badge" id="TBROLE">—</span>
+      <div style="display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid var(--bd)">
+        <div class="av av28" id="TBAV">—</div>
+        <span style="font-size:13px;font-weight:600;color:var(--dk)" id="TBNAME">—</span>
+        <button class="tbout" onclick="doLogout()">⎋ Выйти</button>
+      </div>
+    </div>
+    <div id="CT">
+      <div class="pg" id="p-dash"></div>
+      <div class="pg" id="p-sched"></div>
+      <div class="pg" id="p-pts"></div>
+      <div class="pg" id="p-emr"></div>
+      <div class="pg" id="p-prots"></div>
+      <div class="pg" id="p-svcs"></div>
+      <div class="pg" id="p-stock"></div>
+      <div class="pg" id="p-users"></div>
+      <div class="pg" id="p-settings"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="M_PA"><div class="modal mlg"><div class="mh"><div class="mht">➕ Новый пациент</div><button class="mx" onclick="cm('M_PA')">✕</button></div><div class="mb" id="MB_PA"></div></div></div>
+<div class="ov" id="M_PE"><div class="modal mlg"><div class="mh"><div class="mht">✏️ Редактировать пациента</div><button class="mx" onclick="cm('M_PE')">✕</button></div><div class="mb" id="MB_PE"></div></div></div>
+<div class="ov" id="M_PV"><div class="modal mmd"><div class="mh"><div class="mht" id="MB_PVT">Пациент</div><button class="mx" onclick="cm('M_PV')">✕</button></div><div class="mb" id="MB_PV"></div></div></div>
+<div class="ov" id="M_VA"><div class="modal mmd"><div class="mh"><div class="mht">📅 Новый приём</div><button class="mx" onclick="cm('M_VA')">✕</button></div><div class="mb" id="MB_VA"></div></div></div>
+<div class="ov" id="M_PR"><div class="modal mlg"><div class="mh"><div class="mht">📋 Протокол выполненной услуги</div><button class="mx" onclick="cm('M_PR')">✕</button></div><div class="mb" id="MB_PR"></div></div></div>
+<div class="ov" id="M_SV"><div class="modal mmd"><div class="mh"><div class="mht">🔧 Услуга</div><button class="mx" onclick="cm('M_SV')">✕</button></div><div class="mb" id="MB_SV"></div></div></div>
+<div class="ov" id="M_US"><div class="modal mmd"><div class="mh"><div class="mht">👤 Сотрудник</div><button class="mx" onclick="cm('M_US')">✕</button></div><div class="mb" id="MB_US"></div></div></div>
+<div class="ov" id="M_SK"><div class="modal mmd"><div class="mh"><div class="mht">📦 Приход на склад</div><button class="mx" onclick="cm('M_SK')">✕</button></div><div class="mb" id="MB_SK"></div></div></div>
+<div class="ov" id="M_OK"><div class="modal msm"><div class="mh"><div class="mht" id="OKT">Подтверждение</div><button class="mx" onclick="cm('M_OK')">✕</button></div><div class="mb" id="OKB"></div></div></div>
+<div class="tc" id="TC"></div>
+
+<script>
+var SVCS_DEF=[
+  {id:'s1',code:'В01.050.001',name:'Первичный приём травматолога-ортопеда',cat:'Консультации',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s2',code:'В01.050.002',name:'Повторный приём травматолога-ортопеда',cat:'Консультации',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s3',code:'В01.047.001',name:'Первичный приём терапевта',cat:'Консультации',doctor:'Жильцова Н.М.',dur:30,active:true},
+  {id:'s4',code:'В01.047.002',name:'Повторный приём терапевта',cat:'Консультации',doctor:'Жильцова Н.М.',dur:30,active:true},
+  {id:'s5',code:'В01.040.001',name:'Первичный приём ревматолога',cat:'Консультации',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s6',code:'В01.040.001',name:'Повторный приём ревматолога',cat:'Консультации',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s7',code:'А11.02.002',name:'Лечебная медикаментозная блокада (ЛИТ)',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s8',code:'А16.04.051',name:'Введение Гиалуформ 1,8% (синовиальная жидкость)',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s9',code:'А11.02.002',name:'Введение смеси Бойко внутрисуставно',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s10',code:'А11.02.002',name:'Введение смеси Бойко околосуставно',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s11',code:'А16.04.051',name:'Введение Гиалрипайер-10 Хондрорепарант 5мл',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s12',code:'А16.04.051',name:'Введение коллагена Композитрон 5',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s13',code:'А11.04.004',name:'PRP-терапия внутрисуставно',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s14',code:'А11.04.006',name:'PRP-терапия околосуставно',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s15',code:'А16.04.051',name:'SVF-терапия 1 сустав (2 аутоплазмы)',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:60,active:true},
+  {id:'s16',code:'А16.04.051',name:'SVF-терапия фасеточный сустав (2 сустава)',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:60,active:true},
+  {id:'s17',code:'А16.04.051',name:'SVF-терапия 1 сустав',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:60,active:true},
+  {id:'s18',code:'А05.10.006',name:'Пункция синовиальной сумки',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s19',code:'А11.04.005.001',name:'Пункция кисты Бэйкера (УЗИ-навигация)',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s20',code:'А11.24.001',name:'Периневральная блокада (Суперблокада)',cat:'Процедуры',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s21',code:'А04.01.001',name:'УЗИ мягких тканей (1 зона)',cat:'Диагностика',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s22',code:'А04.04.001',name:'УЗИ суставов (2 симметричных)',cat:'Диагностика',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s23',code:'А04.04.001',name:'УЗИ суставов (1 сустав)',cat:'Диагностика',doctor:'Шкарпов А.А.',dur:30,active:true},
+  {id:'s24',code:'17.1',name:'Общий массаж медицинский',cat:'Массаж',doctor:'Массажист В.П.',dur:60,active:true},
+  {id:'s25',code:'17.2',name:'Массаж спины, шеи, поясницы',cat:'Массаж',doctor:'Массажист В.П.',dur:40,active:true},
+  {id:'s26',code:'17.3',name:'Массаж шейно-воротниковой зоны',cat:'Массаж',doctor:'Массажист В.П.',dur:15,active:true},
+  {id:'s27',code:'17.4',name:'Массаж поясничной области',cat:'Массаж',doctor:'Массажист В.П.',dur:15,active:true},
+  {id:'s28',code:'17.5',name:'Массаж нижних конечностей (1 шт.)',cat:'Массаж',doctor:'Массажист В.П.',dur:15,active:true},
+  {id:'s29',code:'17.6',name:'Массаж верхних конечностей (1 шт.)',cat:'Массаж',doctor:'Массажист В.П.',dur:20,active:true},
+  {id:'s30',code:'17.7',name:'Массаж спины и нижних конечностей',cat:'Массаж',doctor:'Массажист В.П.',dur:60,active:true},
+  {id:'s31',code:'17.8',name:'Массаж спины',cat:'Массаж',doctor:'Массажист В.П.',dur:30,active:true},
+  {id:'s32',code:'17.9',name:'Массаж шейно-грудного отдела',cat:'Массаж',doctor:'Массажист В.П.',dur:20,active:true},
+  {id:'s33',code:'17.10',name:'Антицеллюлитный массаж',cat:'Массаж',doctor:'Массажист В.П.',dur:60,active:true},
+  {id:'s34',code:'17.11',name:'Массаж стоп',cat:'Массаж',doctor:'Массажист В.П.',dur:20,active:true},
+  {id:'s35',code:'17.12',name:'Массаж 1 стопы + голень',cat:'Массаж',doctor:'Массажист В.П.',dur:15,active:true},
+  {id:'s36',code:'17.13',name:'Массаж лица',cat:'Массаж',doctor:'Массажист В.П.',dur:20,active:true},
+  {id:'s37',code:'17.14',name:'Массаж волосистой части головы и шеи',cat:'Массаж',doctor:'Массажист В.П.',dur:20,active:true},
+  {id:'s38',code:'—',name:'Миофасциальный массаж',cat:'Массаж',doctor:'Массажист В.П.',dur:30,active:true},
+  {id:'s39',code:'—',name:'Оздоровительный массаж',cat:'Массаж',doctor:'Массажист В.П.',dur:40,active:true},
+  {id:'s40',code:'—',name:'Расслабляющий массаж',cat:'Массаж',doctor:'Массажист В.П.',dur:30,active:true},
+  {id:'s41',code:'—',name:'Спортивный массаж',cat:'Массаж',doctor:'Массажист В.П.',dur:30,active:true},
+  {id:'s42',code:'A11.12.003',name:'В/в капельно (без препарата)',cat:'Процедуры',doctor:'',dur:60,active:true},
+  {id:'s43',code:'A11.12.003',name:'В/в капельно (1 препарат)',cat:'Процедуры',doctor:'',dur:60,active:true},
+  {id:'s44',code:'A11.12.003',name:'В/в капельно (2 препарата)',cat:'Процедуры',doctor:'',dur:60,active:true},
+  {id:'s45',code:'A11.12.003',name:'В/в капельно (3 препарата)',cat:'Процедуры',doctor:'',dur:60,active:true},
+  {id:'s46',code:'A11.12.003',name:'В/в струйно (без препарата)',cat:'Процедуры',doctor:'',dur:30,active:true},
+  {id:'s47',code:'A11.12.003',name:'В/в струйно (1 препарат)',cat:'Процедуры',doctor:'',dur:30,active:true},
+  {id:'s48',code:'A11.12.003',name:'В/м введение (без препарата)',cat:'Процедуры',doctor:'',dur:10,active:true}
+];
+var PROT_TPL={
+  'Консультации':'ПРОТОКОЛ КОНСУЛЬТАЦИИ\n\nДата: [ДАТА]  Время: [ВРЕМЯ]\nВрач: [ВРАЧ]\nПациент: [ПАЦИЕНТ]\n\nЖАЛОБЫ:\nОсновная: ___\nДавность: ___  ВАШ: ___ / 10\nХарактер: ноющая / острая / стартовая\n\nАНАМНЕЗ:\nПредшествующее лечение: ___\nАллергии: ___\n\nОСМОТР:\nМасса: ___ кг  Рост: ___ см\nОтёк: нет / +/++  Деформация: ___\nОбъём движений: сгибание ___ ° / разгибание ___ °\n\nДИАГНОЗ (МКБ-10): ___\n\nНАЗНАЧЕНИЯ:\n☐ PRP-терапия  ☐ УЗИ  ☐ Массаж  ☐ ЛФК\n☐ Препараты: ___\n\nСледующий визит: ___\nПодпись врача: ___',
+  'Процедуры':'ПРОТОКОЛ ПРОЦЕДУРЫ\n\nДата: [ДАТА]  Время: [ВРЕМЯ]\nВрач: [ВРАЧ]\nПациент: [ПАЦИЕНТ]\nУслуга: [УСЛУГА]\n\nПОКАЗАНИЯ:\nДиагноз: ___  Зона: ___\n\nПРОВЕРКА ПРОТИВОПОКАЗАНИЙ:\n☐ Онкология — нет\n☐ Активная инфекция — нет\n☐ Тромбоцитопения — нет\n☐ Аллергия на анестетики — нет\n☐ Беременность — нет\n☐ НПВС отменены за 3 дня — да\n\nВЫПОЛНЕНИЕ:\nАнестезия: нет / местная: ___\nКонтроль: клинически / УЗИ-навигация\nВведено / выполнено: ___\nТехника: ___\n\nПЕРЕНОСИМОСТЬ: хорошая / удовлетворительная\nОсложнений: нет / есть: ___\n\nРЕКОМЕНДАЦИИ ПОСЛЕ:\n— Ограничение нагрузки: ___ дней\n— Исключить НПВС: ___ дней\n— Следующая процедура: ___\n\nПодпись врача: ___  Подпись пациента: ___',
+  'Диагностика':'ПРОТОКОЛ ДИАГНОСТИКИ\n\nДата: [ДАТА]  Время: [ВРЕМЯ]\nВрач: [ВРАЧ]\nПациент: [ПАЦИЕНТ]\nМетод: [УСЛУГА]\n\nОБЛАСТЬ: ___  Сторона: правая / левая / двусторонняя\n\nАппарат: ___  Датчик: ___ МГц\n\nОПИСАНИЕ:\nСуставная щель: ___ мм\nХрящ: ___ мм  Выпот: нет / ___ мл\nСиновиальная оболочка: ___ мм\nОстеофиты: нет / есть\nДругие изменения: ___\n\nЗАКЛЮЧЕНИЕ:\nЭхо-признаки ___\n\nРЕКОМЕНДАЦИИ: ___\n\nВрач: ___',
+  'Массаж':'ПРОТОКОЛ МАССАЖА\n\nДата: [ДАТА]  Время: [ВРЕМЯ]\nМассажист: [ВРАЧ]\nПациент: [ПАЦИЕНТ]\nВид: [УСЛУГА]\n\nОБЛАСТЬ: ___  Продолжительность: ___ мин\nСеанс № ___ из ___\n\nТЕХНИКА:\n☐ Поглаживание  ☐ Растирание\n☐ Разминание  ☐ Вибрация\nОсобенности: ___\n\nСостояние до: ___\nСостояние после: ___\nПЕРЕНОСИМОСТЬ: хорошая\n\nРЕКОМЕНДАЦИИ:\nСледующий сеанс: ___\n\nПодпись: ___'
+};
+
+var BUILTIN={'director':{pass:'1234',role:'director',name:'Горзина Л.П.',ini:'ГЛ'},'doctor':{pass:'1234',role:'doctor',name:'Шкарпов А.А.',ini:'ША'},'admin':{pass:'1234',role:'admin',name:'Администратор',ini:'АД'}};
+var ROLES={'director':{lbl:'👑 Руководитель',grad:'linear-gradient(135deg,#5c3d11,#d4a853)',cls:'by'},'doctor':{lbl:'🩺 Врач',grad:'linear-gradient(135deg,#1e3a5f,#2980b9)',cls:'bb'},'admin':{lbl:'📋 Администратор',grad:'linear-gradient(135deg,#6d2e2e,#c0392b)',cls:'br'}};
+var PERMS={'director':['dash','sched','pts','emr','prots','svcs','stock','users','settings'],'doctor':['dash','sched','pts','emr','prots','svcs'],'admin':['dash','sched','pts']};
+var GR=['linear-gradient(135deg,#2d6a4f,#40916c)','linear-gradient(135deg,#1e3a5f,#2980b9)','linear-gradient(135deg,#6d2e2e,#c0392b)','linear-gradient(135deg,#5c3d11,#d4a853)','linear-gradient(135deg,#4a235a,#8e44ad)'];
+var CU=null,WKO=0;
+
+function lsG(k,d){try{var v=localStorage.getItem(k);return v!=null?JSON.parse(v):d;}catch(e){return d;}}
+function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function DB(k){return lsG('mis_'+k,[]);}
+function DBs(k,v){lsS('mis_'+k,v);}
+function uid(p){return(p||'x')+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,5);}
+function today(){return new Date().toISOString().split('T')[0];}
+function nowt(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function fmtD(d){if(!d)return'—';try{return new Date(d+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});}catch(e){return d;}}
+function calcAge(dob){if(!dob)return null;var d=new Date(dob+'T12:00'),n=new Date(),a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a;}
+function ini(n){if(!n)return'?';var p=n.trim().split(' ');return(p.length>=2?p[0][0]+p[1][0]:n.substring(0,2)).toUpperCase();}
+function ptGr(id){return GR[parseInt((id||'0').replace(/\D/g,''),10)%GR.length];}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var STMAP={'Активный':'bg','Наблюдается':'bb','Первичный':'bv','Завершил лечение':'by','Архив':'bs','Завершён':'bg','В процессе':'by','В наличии':'bg','Заканчивается':'by','Нет в наличии':'br'};
+function sbadge(s){return'<span class="badge '+(STMAP[s]||'bs')+'">'+esc(s||'—')+'</span>';}
+function toast(msg,type){var c=document.getElementById('TC'),d=document.createElement('div');d.className='toast'+(type?' '+type:'');d.textContent=msg;c.appendChild(d);setTimeout(function(){d.style.cssText='opacity:0;transform:translateX(8px);transition:all .3s';setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d);},300);},2700);}
+function om(id){var e=document.getElementById(id);if(e)e.classList.add('open');}
+function cm(id){var e=document.getElementById(id);if(e)e.classList.remove('open');}
+var _cb=null;
+function confirm2(t,msg,cb){document.getElementById('OKT').textContent=t;document.getElementById('OKB').innerHTML='<div class="al alr">⚠️ '+msg+'</div><div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_OK\')">Отмена</button><button class="btn bd2 bmd" onclick="_cb&&_cb();cm(\'M_OK\')">Удалить</button></div>';_cb=cb;om('M_OK');}
+document.addEventListener('click',function(e){if(e.target.classList.contains('ov'))e.target.classList.remove('open');});
+
+function doLogin(){
+  var u=(document.getElementById('LU').value||'').trim().toLowerCase();
+  var p=document.getElementById('LP').value||'';
+  var err=document.getElementById('LERR');
+  err.classList.remove('on');
+  if(!u||!p){err.classList.add('on');return;}
+  var acc=BUILTIN[u]||null;
+  try{var ex=lsG('mis_accs',null);if(ex&&ex[u])acc=ex[u];}catch(e){}
+  if(!acc||acc.pass!==p){err.classList.add('on');return;}
+  var rc=ROLES[acc.role]||ROLES.doctor;
+  CU={login:u,name:acc.name||u,role:acc.role||'doctor',ini:acc.ini||ini(acc.name||u),grad:rc.grad,cls:rc.cls,lbl:rc.lbl};
+  document.getElementById('LG').classList.add('hide');
+  document.getElementById('AP').classList.add('show');
+  if(!DB('svcs').length)DBs('svcs',SVCS_DEF);
+  startApp();
+}
+function doLogout(){CU=null;document.getElementById('AP').classList.remove('show');document.getElementById('LG').classList.remove('hide');document.getElementById('LP').value='';}
+document.getElementById('LP').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+
+function startApp(){
+  var rc=ROLES[CU.role]||ROLES.doctor;
+  ['SBAV','TBAV'].forEach(function(id){var e=document.getElementById(id);if(e){e.style.background=CU.grad;e.textContent=CU.ini;}});
+  document.getElementById('SBNAME').textContent=CU.name;
+  document.getElementById('SBROLE').textContent=CU.lbl;
+  document.getElementById('TBNAME').textContent=CU.name;
+  var rb=document.getElementById('TBROLE');rb.className='tbr badge '+CU.cls;rb.textContent=CU.lbl;
+  buildNav();goTo('dash');
+}
+
+var NAVCFG=[
+  {g:'Главная',items:[{id:'dash',ico:'📊',l:'Дашборд'},{id:'sched',ico:'📅',l:'Расписание'}]},
+  {g:'Клиника',items:[{id:'pts',ico:'👥',l:'Пациенты'},{id:'emr',ico:'📋',l:'Приём / ЭМК'},{id:'prots',ico:'📄',l:'Протоколы'}]},
+  {g:'Справочники',items:[{id:'svcs',ico:'🔧',l:'Услуги'},{id:'stock',ico:'📦',l:'Склад'}]},
+  {g:'Администрация',items:[{id:'users',ico:'👤',l:'Сотрудники'},{id:'settings',ico:'⚙️',l:'Настройки'}]}
+];
+function can(id){return CU&&(PERMS[CU.role]||[]).indexOf(id)>=0;}
+function buildNav(){
+  var pts=DB('pts'),vis=DB('vis'),t=today(),tc=0;
+  for(var i=0;i<vis.length;i++)if(vis[i].date===t)tc++;
+  var h='';
+  for(var gi=0;gi<NAVCFG.length;gi++){
+    var g=NAVCFG[gi];h+='<div class="sbs"><span class="sbsl">'+g.g+'</span>';
+    for(var ii=0;ii<g.items.length;ii++){
+      var it=g.items[ii],lk=!can(it.id);
+      var cnt=it.id==='pts'?pts.length:it.id==='sched'?tc:-1;
+      h+='<div class="sbn'+(lk?' off':'')+'" id="n-'+it.id+'" onclick="goTo(\''+it.id+'\')">'+
+        '<span class="sbni">'+it.ico+'</span><span class="sbnl">'+it.l+'</span>'+
+        (cnt>=0?'<span class="sbnc">'+cnt+'</span>':'')+
+        '</div>';
+    }
+    h+='</div>';
+  }
+  document.getElementById('SBNAV').innerHTML=h;
+}
+function goTo(id){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.sbn').forEach(function(n){n.classList.remove('on');});
+  var pg=document.getElementById('p-'+id),ni=document.getElementById('n-'+id);
+  if(pg)pg.classList.add('on');if(ni)ni.classList.add('on');
+  if(!can(id)){if(pg)pg.innerHTML='<div class="empty"><div class="ei">🔒</div><div class="et">Доступ ограничен</div><div class="es">Раздел недоступен для вашей роли</div></div>';return;}
+  var fn={dash:rDash,sched:rSched,pts:rPts,emr:rEMR,prots:rProts,svcs:rSvcs,stock:rStock,users:rUsers,settings:rSettings}[id];
+  if(fn)try{fn();}catch(e){if(pg)pg.innerHTML='<div class="empty"><div class="ei">⚠️</div><div class="et">Ошибка: '+esc(e.message)+'</div></div>';}
+}
+function tbSrch(q){if(document.getElementById('p-pts').classList.contains('on'))rPts(q);}
+
+function ptOpts(sel){var pts=DB('pts'),h='<option value="">— Пациент —</option>';for(var i=0;i<pts.length;i++)h+='<option value="'+pts[i].id+'"'+(pts[i].id===sel?' selected':'')+'>'+esc(pts[i].fam+' '+pts[i].nam)+'</option>';return h;}
+function svcOpts(sel){
+  var svcs=DB('svcs').filter(function(s){return s.active;}),h='<option value="">— Услуга —</option>';
+  var cats={};svcs.forEach(function(s){var c=s.cat||'Прочее';if(!cats[c])cats[c]=[];cats[c].push(s);});
+  for(var c in cats){h+='<optgroup label="'+esc(c)+'">';cats[c].forEach(function(s){h+='<option value="'+s.id+'"'+(s.id===sel?' selected':'')+'>'+esc(s.name)+'</option>';});h+='</optgroup>';}
+  return h;
+}
+function barChart(data){
+  var e=Object.entries(data).sort(function(a,b){return b[1]-a[1];}).slice(0,7);
+  if(!e.length)return'<div class="empty" style="padding:18px"><div class="ei">📊</div><div class="et">Нет данных</div></div>';
+  var mx=Math.max.apply(null,e.map(function(x){return x[1];}));
+  return'<div class="bch">'+e.map(function(r){return'<div class="bcr"><div class="bcl" title="'+esc(r[0])+'">'+esc(r[0])+'</div><div class="bct"><div class="bcf" style="width:'+Math.round(r[1]/mx*100)+'%"></div></div><div class="bcv">'+r[1]+'</div></div>';}).join('')+'</div>';
+}
+function ptBanner(p){
+  if(!p)return'';
+  var full=p.fam+' '+p.nam+(p.pat?' '+p.pat:'');
+  return'<div class="ptb"><div class="av av44" style="background:'+ptGr(p.id)+'">'+ini(full)+'</div>'+
+    '<div style="flex:1"><div style="font-size:18px;font-weight:700;color:var(--dk)">'+esc(full)+'</div>'+
+    '<div style="font-size:12px;color:var(--mu);margin-top:2px">'+(calcAge(p.dob)||'—')+' лет · '+esc(p.sex||'—')+' · '+esc(p.tel||'—')+'</div>'+
+    '<div style="margin-top:7px;display:flex;gap:5px;flex-wrap:wrap">'+sbadge(p.status||'Первичный')+(p.diag?'<span class="badge bb" style="font-size:10px">'+esc(p.diag.substring(0,28))+'</span>':'')+'</div></div></div>';
+}
+function ptForm(px,d){
+  d=d||{};
+  function sl(id,opts,cur){return'<select class="fc" id="'+px+'-'+id+'">'+opts.map(function(o){return'<option'+(o===cur?' selected':'')+'>'+o+'</option>';}).join('')+'</select>';}
+  return'<div class="g2">'+
+    '<div class="fg"><label class="fl">Фамилия *</label><input class="fc" id="'+px+'-fam" value="'+esc(d.fam||'')+'" placeholder="Иванова"></div>'+
+    '<div class="fg"><label class="fl">Имя *</label><input class="fc" id="'+px+'-nam" value="'+esc(d.nam||'')+'" placeholder="Мария"></div>'+
+    '</div><div class="g3">'+
+    '<div class="fg"><label class="fl">Отчество</label><input class="fc" id="'+px+'-pat" value="'+esc(d.pat||'')+'"></div>'+
+    '<div class="fg"><label class="fl">Дата рождения</label><input class="fc" id="'+px+'-dob" type="date" value="'+(d.dob||'')+'"></div>'+
+    '<div class="fg"><label class="fl">Пол</label>'+sl('sex',['Ж','М'],d.sex||'Ж')+'</div>'+
+    '</div><div class="g2">'+
+    '<div class="fg"><label class="fl">Телефон *</label><input class="fc" id="'+px+'-tel" value="'+esc(d.tel||'')+'" placeholder="+7 900 000-00-00"></div>'+
+    '<div class="fg"><label class="fl">Email</label><input class="fc" id="'+px+'-email" type="email" value="'+esc(d.email||'')+'"></div>'+
+    '</div><div class="g2">'+
+    '<div class="fg"><label class="fl">Источник</label>'+sl('src',['Рекомендация','Яндекс','2GIS','Instagram','ВКонтакте','Сайт','Другое'],d.src||'Рекомендация')+'</div>'+
+    '<div class="fg"><label class="fl">Статус</label>'+sl('status',['Первичный','Активный','Наблюдается','Завершил лечение','Архив'],d.status||'Первичный')+'</div>'+
+    '</div>'+
+    '<div class="fg"><label class="fl">Диагноз МКБ-10</label><input class="fc" id="'+px+'-diag" value="'+esc(d.diag||'')+'" placeholder="M17.1 — Первичный гонартроз"></div>'+
+    '<div class="g2">'+
+    '<div class="fg"><label class="fl">Лечащий врач</label><input class="fc" id="'+px+'-doc" value="'+esc(d.doc||'')+'"></div>'+
+    '<div class="fg"><label class="fl">Следующий визит</label><input class="fc" id="'+px+'-next" type="date" value="'+(d.next||'')+'"></div>'+
+    '</div>'+
+    '<div class="fg"><label class="fl">Аллергии / примечания</label><textarea class="fc" id="'+px+'-note" rows="2">'+esc(d.note||'')+'</textarea></div>';
+
+}
+function gPF(px){function v(id){var e=document.getElementById(px+’-’+id);return e?e.value.trim():’’;}return{fam:v(‘fam’),nam:v(‘nam’),pat:v(‘pat’),dob:v(‘dob’),sex:v(‘sex’),tel:v(‘tel’),email:v(‘email’),src:v(‘src’),status:v(‘status’),diag:v(‘diag’),doc:v(‘doc’),next:v(‘next’),note:v(‘note’)};}
+function swT(el,ids,tid){el.parentElement.querySelectorAll(’.tab’).forEach(function(t){t.classList.remove(‘on’);});el.classList.add(‘on’);ids.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=‘none’;});var t=document.getElementById(tid);if(t)t.style.display=’’;}
+
+// DASH
+function rDash(){
+var pts=DB(‘pts’),vis=DB(‘vis’),prots=DB(‘prots’),stk=DB(‘stk’);
+var t=today(),n=new Date();
+var tV=vis.filter(function(v){return v.date===t;});
+var mP=prots.filter(function(r){if(!r.date)return false;var d=new Date(r.date+‘T12:00’);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();});
+var srcs={};pts.forEach(function(p){var s=p.src||‘Другое’;srcs[s]=(srcs[s]||0)+1;});
+var svcs=DB(‘svcs’);
+var tvH=’’;
+if(!tV.length)tvH=’<div class="empty" style="padding:22px"><div class="ei">📅</div><div class="et">Записей нет</div></div>’;
+else tV.slice(0,6).forEach(function(v){
+var pt=pts.find(function(p){return p.id===v.ptId;});
+var sv=svcs.find(function(s){return s.id===v.svcId;});
+tvH+=’<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--lt)">’+
+‘<div class="av av28" style="background:'+(pt?ptGr(pt.id):'#aaa')+'">’+(pt?ini(pt.fam+’ ‘+pt.nam):’?’)+’</div>’+
+‘<div style="flex:1"><div style="font-size:12px;font-weight:600">’+esc(pt?pt.fam+’ ‘+pt.nam:’—’)+’</div>’+
+‘<div style="font-size:10px;color:var(--mu)">’+esc(v.time||’’)+’ · ‘+esc(sv?sv.name:v.svcName||’—’)+’</div></div>’+
+sbadge(pt?pt.status||‘Первичный’:’—’)+’</div>’;
+});
+var warnStk=stk.filter(function(s){return s.status===‘Заканчивается’;});
+document.getElementById(‘p-dash’).innerHTML=
+‘<div class="ph"><div><div class="pht">Дашборд</div><div class="phs">’+n.toLocaleDateString(‘ru-RU’,{weekday:‘long’,day:‘numeric’,month:‘long’,year:‘numeric’})+’</div></div>’+
+‘<div class="pha"><button class="btn bp blg" onclick="openVisit()">+ Записать</button></div></div>’+
+‘<div class="g4" style="margin-bottom:16px">’+
+‘<div class="st" style="background:'+GR[0]+'"><div class="sti">👥</div><div class="stv">’+pts.length+’</div><div class="stl">Пациентов</div></div>’+
+‘<div class="st" style="background:'+GR[1]+'"><div class="sti">📅</div><div class="stv">’+tV.length+’</div><div class="stl">Визитов сегодня</div></div>’+
+‘<div class="st" style="background:'+GR[2]+'"><div class="sti">📄</div><div class="stv">’+prots.length+’</div><div class="stl">Протоколов</div></div>’+
+‘<div class="st" style="background:'+GR[3]+'"><div class="sti">📋</div><div class="stv">’+mP.length+’</div><div class="stl">В этом месяце</div></div>’+
+‘</div>’+
+(warnStk.length?’<div class="al ala" style="margin-bottom:14px">⚠ Заканчивается на складе: ‘+warnStk.map(function(s){return esc(s.name);}).join(’, ‘)+’</div>’:’’)+
+‘<div class="gm2">’+
+‘<div class="card cp"><div class="sh">Приёмы сегодня</div>’+tvH+’</div>’+
+‘<div class="card cp"><div class="sh">Источники пациентов</div>’+barChart(srcs)+’</div>’+
+‘</div>’;
+}
+
+// SCHEDULE
+function rSched(){
+var vis=DB(‘vis’),pts=DB(‘pts’),svcs=DB(‘svcs’);
+var n=new Date(),mon=new Date(n);
+mon.setDate(n.getDate()-((n.getDay()||7)-1)+WKO*7);
+var days=[];for(var i=0;i<5;i++){var d=new Date(mon);d.setDate(mon.getDate()+i);days.push(d);}
+var TM=[‘08:00’,‘09:00’,‘10:00’,‘11:00’,‘12:00’,‘13:00’,‘14:00’,‘15:00’,‘16:00’,‘17:00’];
+var DN=[‘Пн’,‘Вт’,‘Ср’,‘Чт’,‘Пт’],t=today();
+var wl=days[0].toLocaleDateString(‘ru-RU’,{day:‘numeric’,month:‘long’})+’ — ‘+days[4].toLocaleDateString(‘ru-RU’,{day:‘numeric’,month:‘long’,year:‘numeric’});
+var APC=[[‘rgba(45,106,79,.1)’,’#2d6a4f’],[‘rgba(41,128,185,.1)’,’#2980b9’],[‘rgba(142,68,173,.1)’,’#8e44ad’],[‘rgba(192,57,43,.1)’,’#c0392b’],[‘rgba(212,168,83,.12)’,’#d4a853’]];
+var gh=’<div class="sgh"></div>’;
+for(var i=0;i<5;i++){var ds=days[i].toISOString().split(‘T’)[0];gh+=’<div class="sgh'+(ds===t?' td':'')+'">’+DN[i]+’ ‘+days[i].getDate()+’.’+(String(days[i].getMonth()+1).padStart(2,‘0’))+’</div>’;}
+for(var ti=0;ti<TM.length;ti++){
+gh+=’<div class="sgt">’+TM[ti]+’</div>’;
+for(var di=0;di<5;di++){
+var ds2=days[di].toISOString().split(‘T’)[0];
+var dv=vis.filter(function(v){return v.date===ds2&&v.time===TM[ti];});
+var cell=’’;
+dv.forEach(function(v,vi){
+var pt=pts.find(function(p){return p.id===v.ptId;}),ci=vi%APC.length;
+var sv=svcs.find(function(s){return s.id===v.svcId;});
+cell+=’<div class="apt" style="background:'+APC[ci][0]+';border-left-color:'+APC[ci][1]+'" onclick="toast(\''+esc((pt?pt.fam+' '+pt.nam.charAt(0)+'.':'?')+' · '+(sv?sv.name:v.svcName||'—'))+'\')">’+(pt?esc(pt.fam+’ ‘+pt.nam.charAt(0)+’.’):’?’)+’</div>’;
+});
+gh+=’<div class="sgc">’+cell+’</div>’;
+}
+}
+document.getElementById(‘p-sched’).innerHTML=
+‘<div class="ph"><div><div class="pht">Расписание</div><div class="phs">’+wl+’</div></div>’+
+‘<div class="pha"><button class="btn bs2 bsm" onclick="WKO--;rSched()">← Нед.</button>’+
+‘<button class="btn bp blg" onclick="openVisit()">+ Запись</button>’+
+‘<button class="btn bs2 bsm" onclick="WKO++;rSched()">Нед. →</button></div></div>’+
+‘<div class="card" style="overflow:auto"><div class="sgr" style="grid-template-columns:52px repeat(5,1fr)">’+gh+’</div></div>’;
+}
+
+// VISIT MODAL
+function openVisit(ptId){
+var tms=[‘08:00’,‘08:30’,‘09:00’,‘09:30’,‘10:00’,‘10:30’,‘11:00’,‘11:30’,‘12:00’,‘13:00’,‘14:00’,‘15:00’,‘16:00’,‘17:00’];
+document.getElementById(‘MB_VA’).innerHTML=
+‘<div class="g2">’+
+‘<div class="fg"><label class="fl">Пациент *</label><select class="fc" id="va-pt">’+ptOpts(ptId)+’</select></div>’+
+‘<div class="fg"><label class="fl">Услуга *</label><select class="fc" id="va-svc">’+svcOpts()+’</select></div>’+
+‘</div><div class="g2">’+
+‘<div class="fg"><label class="fl">Дата *</label><input class="fc" id="va-d" type="date" value="'+today()+'"></div>’+
+‘<div class="fg"><label class="fl">Время</label><select class="fc" id="va-t">’+tms.map(function(t){return’<option>’+t+’</option>’;}).join(’’)+’</select></div>’+
+‘</div>’+
+‘<div class="fg"><label class="fl">Примечание</label><input class="fc" id="va-n" placeholder="Цель визита..."></div>’+
+‘<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_VA\')">Отмена</button><button class="btn bp bmd" onclick="saveVisit()">📅 Записать</button></div>’;
+om(‘M_VA’);
+}
+function saveVisit(){
+var ptId=document.getElementById(‘va-pt’).value,svcId=document.getElementById(‘va-svc’).value,date=document.getElementById(‘va-d’).value;
+if(!ptId||!date){toast(‘⚠ Укажите пациента и дату’,‘err’);return;}
+var sv=DB(‘svcs’).find(function(s){return s.id===svcId;});
+var vis=DB(‘vis’);
+vis.push({id:uid(‘v’),ptId:ptId,svcId:svcId,svcName:sv?sv.name:’’,date:date,time:document.getElementById(‘va-t’).value||‘10:00’,note:document.getElementById(‘va-n’).value||’’});
+DBs(‘vis’,vis);cm(‘M_VA’);buildNav();
+var pt=DB(‘pts’).find(function(p){return p.id===ptId;});
+toast(’✅ Записан: ‘+(pt?pt.fam+’ ’+pt.nam:‘пациент’),‘ok’);
+if(document.getElementById(‘p-sched’).classList.contains(‘on’))rSched();
+if(document.getElementById(‘p-dash’).classList.contains(‘on’))rDash();
+}
+
+// PATIENTS
+function rPts(q){
+q=q||’’;var pts=DB(‘pts’);
+var list=q?pts.filter(function(p){return(p.fam+’ ‘+p.nam+’ ‘+(p.tel||’’)+’ ‘+(p.diag||’’)).toLowerCase().indexOf(q.toLowerCase())>=0;}):pts;
+var rows=’’;
+if(!list.length)rows=’<tr><td colspan="6"><div class="empty"><div class="ei">👥</div><div class="et">Пациентов нет</div><div class="es">Добавьте первого пациента кнопкой выше</div></div></td></tr>’;
+else list.forEach(function(p){
+var full=p.fam+’ ‘+p.nam+(p.pat?’ ‘+p.pat:’’);
+rows+=’<tr onclick="viewPt(\''+p.id+'\')">’+
+‘<td><div style="display:flex;align-items:center;gap:8px"><div class="av av28" style="background:'+ptGr(p.id)+'">’+ini(full)+’</div>’+
+‘<div><div style="font-weight:600">’+esc(full)+’</div><div style="font-size:10px;color:var(--mu)">’+esc(p.tel||’’)+’</div></div></div></td>’+
+‘<td>’+(calcAge(p.dob)||’—’)+’ л</td><td>’+esc(p.doc||’—’)+’</td>’+
+‘<td>’+(p.diag?’<span class="badge bb" style="font-size:10px">’+esc(p.diag.substring(0,22))+’</span>’:’—’)+’</td>’+
+‘<td>’+sbadge(p.status||‘Первичный’)+’</td>’+
+‘<td onclick="event.stopPropagation()" style="text-align:right">’+
+‘<button class="btn bg2 bxs" onclick="openVisit(\''+p.id+'\')">📅</button> ‘+
+‘<button class="btn bg2 bxs" onclick="openProt(\''+p.id+'\')">📋</button> ‘+
+‘<button class="btn bg2 bxs" onclick="editPt(\''+p.id+'\')">✏️</button></td></tr>’;
+});
+document.getElementById(‘p-pts’).innerHTML=
+‘<div class="ph"><div><div class="pht">Пациенты</div><div class="phs">’+pts.length+’ пациент’+(pts.length===1?’’:pts.length<5?‘а’:‘ов’)+’</div></div>’+
+‘<div class="pha"><input class="fc" style="width:190px;font-size:12px;padding:6px 10px" placeholder="🔍 Поиск..." value="'+esc(q)+'" oninput="rPts(this.value)">’+
+‘<button class="btn bp blg" onclick="addPt()">+ Добавить</button></div></div>’+
+‘<div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Пациент</th><th>Возраст</th><th>Врач</th><th>Диагноз</th><th>Статус</th><th></th></tr></thead><tbody>’+rows+’</tbody></table></div>’;
+}
+function addPt(){document.getElementById(‘MB_PA’).innerHTML=ptForm(‘ap’)+’<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_PA\')">Отмена</button><button class="btn bp bmd" onclick="savePt()">💾 Сохранить</button></div>’;om(‘M_PA’);}
+function savePt(){var d=gPF(‘ap’);if(!d.fam||!d.nam){toast(‘⚠ Фамилия и имя обязательны’,‘err’);return;}var pts=DB(‘pts’);pts.unshift(Object.assign({},d,{id:uid(‘pt’),created:today()}));DBs(‘pts’,pts);cm(‘M_PA’);rPts();buildNav();toast(‘✅ ‘+d.fam+’ ‘+d.nam+’ добавлен’,‘ok’);}
+function editPt(id){
+var p=DB(‘pts’).find(function(x){return x.id===id;});if(!p)return;
+document.getElementById(‘MB_PE’).innerHTML=’<input type="hidden" id="ep-id" value="'+id+'">’+ptForm(‘ep’,p)+
+‘<div class="mf"><button class="btn bd2 bxs" onclick="delPt(\''+id+'\')">🗑 Удалить</button><div style="flex:1"></div>’+
+‘<button class="btn bs2 bmd" onclick="cm(\'M_PE\')">Отмена</button><button class="btn bp bmd" onclick="updPt()">💾 Сохранить</button></div>’;
+om(‘M_PE’);
+}
+function updPt(){var id=document.getElementById(‘ep-id’).value,d=gPF(‘ep’);if(!d.fam||!d.nam){toast(‘⚠ Фамилия и имя обязательны’,‘err’);return;}var pts=DB(‘pts’);for(var i=0;i<pts.length;i++)if(pts[i].id===id){Object.assign(pts[i],d);break;}DBs(‘pts’,pts);cm(‘M_PE’);rPts();toast(‘✅ Обновлено’,‘ok’);}
+function delPt(id){var p=DB(‘pts’).find(function(x){return x.id===id;});confirm2(‘Удалить пациента?’,(p?p.fam+’ ‘+p.nam:‘Пациент’)+’ будет удалён без возможности восстановления.’,function(){DBs(‘pts’,DB(‘pts’).filter(function(x){return x.id!==id;}));cm(‘M_PE’);rPts();buildNav();toast(‘🗑 Пациент удалён’);});}
+function viewPt(id){
+var p=DB(‘pts’).find(function(x){return x.id===id;});if(!p)return;
+var svcs=DB(‘svcs’);
+var vis=DB(‘vis’).filter(function(v){return v.ptId===id;}).slice().reverse().slice(0,8);
+var prots=DB(‘prots’).filter(function(r){return r.ptId===id;}).slice().reverse().slice(0,6);
+var visH=vis.length?’<div>’+vis.map(function(v){var sv=svcs.find(function(s){return s.id===v.svcId;});return’<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--lt)"><div style="font-size:10px;color:var(--mu);min-width:95px">’+fmtD(v.date)+’</div><div style="font-size:12px;font-weight:600;flex:1">’+esc(sv?sv.name:v.svcName||’—’)+’</div><div style="font-size:10px;color:var(--mu)">’+esc(v.time||’’)+’</div></div>’;}).join(’’)+’</div>’:’<div class="empty" style="padding:16px"><div class="ei">📅</div><div class="et">Визитов нет</div></div>’;
+var protH=prots.length?prots.map(function(r){var sv=svcs.find(function(s){return s.id===r.svcId;});return’<div class="prot" style="padding:10px;margin-bottom:6px"><div style="font-size:12px;font-weight:600">’+esc(sv?sv.name:r.svcName||’—’)+’</div><div style="font-size:10px;color:var(--mu)">’+fmtD(r.date)+’ ‘+esc(r.time||’’)+’</div></div>’;}).join(’’):’<div class="empty" style="padding:16px"><div class="ei">📄</div><div class="et">Протоколов нет</div></div>’;
+var full=p.fam+’ ‘+p.nam+(p.pat?’ ‘+p.pat:’’);
+document.getElementById(‘MB_PVT’).textContent=full;
+document.getElementById(‘MB_PV’).innerHTML=ptBanner(p)+
+‘<div class="tabs">’+
+‘<div class="tab on" onclick="swT(this,[\'pvi\',\'pvv\',\'pvp\'],\'pvi\')">Данные</div>’+
+‘<div class="tab" onclick="swT(this,[\'pvi\',\'pvv\',\'pvp\'],\'pvv\')">Визиты (’+vis.length+’)</div>’+
+‘<div class="tab" onclick="swT(this,[\'pvi\',\'pvv\',\'pvp\'],\'pvp\')">Протоколы (’+prots.length+’)</div></div>’+
+‘<div id="pvi"><div class="g2">’+[[‘Дата рождения’,fmtD(p.dob)],[‘Возраст’,(calcAge(p.dob)||’—’)+’ лет’],[‘Телефон’,p.tel||’—’],[‘Email’,p.email||’—’],[‘Источник’,p.src||’—’],[‘Врач’,p.doc||’—’]].map(function(r){return’<div style="background:var(--lt);padding:9px;border-radius:8px;border:1px solid var(--bd)"><div style="font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2px">’+r[0]+’</div><div style="font-size:12px;font-weight:600">’+esc(r[1])+’</div></div>’;}).join(’’)+’</div>’+(p.note?’<div class="al ala" style="margin-top:10px">📝 ‘+esc(p.note)+’</div>’:’’)+’</div>’+
+‘<div id="pvv" style="display:none">’+visH+’</div>’+
+‘<div id="pvp" style="display:none">’+protH+’</div>’+
+‘<div class="mf">’+
+‘<button class="btn bs2 bmd" onclick="cm(\'M_PV\')">Закрыть</button>’+
+‘<button class="btn bs2 bmd" onclick="cm(\'M_PV\');openVisit(\''+id+'\')">📅 Записать</button>’+
+‘<button class="btn bp bmd" onclick="cm(\'M_PV\');openProt(\''+id+'\')">📋 Протокол</button></div>’;
+om(‘M_PV’);
+}
+
+// EMR
+function rEMR(){
+document.getElementById(‘p-emr’).innerHTML=
+‘<div class="ph"><div><div class="pht">Приём / ЭМК</div></div></div>’+
+‘<div style="max-width:300px;margin-bottom:14px"><div class="fg"><label class="fl">Выберите пациента</label><select class="fc" id="emr-pt" onchange="loadEMR()">’+ptOpts()+’</select></div></div>’+
+‘<div id="emr-body"><div class="empty"><div class="ei">📋</div><div class="et">Выберите пациента из списка</div></div></div>’;
+}
+function loadEMR(){
+var id=document.getElementById(‘emr-pt’).value;
+var body=document.getElementById(‘emr-body’);
+if(!id){body.innerHTML=’<div class="empty"><div class="ei">📋</div><div class="et">Выберите пациента</div></div>’;return;}
+var p=DB(‘pts’).find(function(x){return x.id===id;});if(!p)return;
+var svcs=DB(‘svcs’),vis=DB(‘vis’).filter(function(v){return v.ptId===id;}).slice().reverse().slice(0,5);
+var visH=vis.length?vis.map(function(v){var sv=svcs.find(function(s){return s.id===v.svcId;});return’<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--lt)"><div style="font-size:10px;color:var(--mu);min-width:95px">’+fmtD(v.date)+’</div><div style="font-size:12px;font-weight:600">’+esc(sv?sv.name:v.svcName||’—’)+’</div></div>’;}).join(’’):’<div class="empty" style="padding:14px"><div class="ei">📅</div><div class="et">Визитов нет</div></div>’;
+body.innerHTML=ptBanner(p)+
+‘<div class="tabs">’+
+‘<div class="tab on" onclick="swT(this,[\'ee\',\'eh\',\'ep\'],\'ee\')">🩺 Осмотр</div>’+
+‘<div class="tab" onclick="swT(this,[\'ee\',\'eh\',\'ep\'],\'eh\')">📋 История</div>’+
+‘<div class="tab" onclick="swT(this,[\'ee\',\'eh\',\'ep\'],\'ep\')">📌 План</div></div>’+
+‘<div id="ee">’+
+‘<div class="card cp" style="margin-bottom:12px"><div class="sh">Жалобы и осмотр</div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Зона боли</label><select class="fc"><option>Коленный (правый)</option><option>Коленный (левый)</option><option>Тазобедренный (правый)</option><option>Тазобедренный (левый)</option><option>Плечевой</option><option>Голеностопный</option><option>Позвоночник</option></select></div>’+
+‘<div class="fg"><label class="fl">Характер боли</label><select class="fc"><option>Ноющая</option><option>Острая</option><option>Стартовая</option><option>Жгучая</option><option>Тянущая</option></select></div></div>’+
+‘<div class="fg"><label class="fl">Интенсивность ВАШ 0–10</label><div class="vas"><span style="font-size:10px;color:var(--mu)">0</span><input type="range" min="0" max="10" value="5" oninput="this.nextElementSibling.nextElementSibling.textContent=this.value"><span style="font-size:10px;color:var(--mu)">10</span><div class="vasn">5</div></div></div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Давность жалоб</label><input class="fc" placeholder="6 месяцев"></div>’+
+‘<div class="fg"><label class="fl">Масса / Рост</label><input class="fc" placeholder="75 кг / 170 см"></div></div>’+
+‘<div class="fg"><label class="fl">Предшествующее лечение</label><textarea class="fc" rows="2" placeholder="Препараты, процедуры, операции..."></textarea></div></div>’+
+‘<div class="card cp"><div class="sh">Диагноз и назначения</div>’+
+‘<div class="fg"><label class="fl">Диагноз МКБ-10</label><input class="fc" id="emr-diag" value="'+esc(p.diag||'')+'" placeholder="M17.1 — Первичный гонартроз"></div>’+
+‘<div class="fg"><label class="fl">Выбрать услугу и создать протокол</label><select class="fc" id="emr-svc">’+svcOpts()+’</select></div>’+
+‘<div style="display:flex;gap:8px;margin-top:4px">’+
+‘<button class="btn bp bsm" onclick="saveEMR(\''+id+'\')">💾 Сохранить</button>’+
+‘<button class="btn bs2 bsm" onclick="openProtFromEMR(\''+id+'\')">📋 Создать протокол</button></div></div></div>’+
+‘<div id="eh" style="display:none"><div class="card cp"><div class="sh">История визитов</div>’+visH+’</div></div>’+
+‘<div id="ep" style="display:none"><div class="card cp"><div class="sh">План лечения</div>’+
+‘<div class="fg"><label class="fl">Назначения</label><textarea class="fc" rows="3" placeholder="PRP 3 инъекции, интервал 14 дней&#10;УЗИ-контроль через 1 месяц&#10;ЛФК..."></textarea></div>’+
+‘<div class="fg"><label class="fl">Следующий визит</label><input class="fc" id="emr-next" type="date" value="'+(p.next||'')+'"></div>’+
+‘<button class="btn bp bsm" onclick="saveEMR(\''+id+'\')">💾 Сохранить план</button></div></div>’;
+}
+function saveEMR(ptId){
+var pts=DB(‘pts’);
+for(var i=0;i<pts.length;i++){
+if(pts[i].id===ptId){
+var diagEl=document.getElementById(‘emr-diag’),nextEl=document.getElementById(‘emr-next’);
+if(diagEl)pts[i].diag=diagEl.value.trim();
+if(nextEl&&nextEl.value)pts[i].next=nextEl.value;
+break;
+}
+}
+DBs(‘pts’,pts);toast(‘✅ Сохранено’,‘ok’);
+}
+function openProtFromEMR(ptId){
+var svcId=document.getElementById(‘emr-svc’)&&document.getElementById(‘emr-svc’).value;
+openProt(ptId,svcId);
+}
+
+// PROTOCOLS
+function openProt(ptId,svcId){
+var svcs=DB(‘svcs’);
+var sv=svcId?svcs.find(function(s){return s.id===svcId;}):null;
+var tplText=sv?(PROT_TPL[sv.cat]||PROT_TPL[‘Процедуры’]):PROT_TPL[‘Процедуры’];
+var pt=DB(‘pts’).find(function(p){return p.id===ptId;});
+var full=pt?pt.fam+’ ‘+pt.nam:’’;
+// Replace placeholders
+tplText=tplText.replace(’[ДАТА]’,today()).replace(’[ВРЕМЯ]’,nowt()).replace(’[ВРАЧ]’,sv?sv.doctor||CU.name:CU.name).replace(’[ПАЦИЕНТ]’,full).replace(’[УСЛУГА]’,sv?sv.name:’—’);
+document.getElementById(‘MB_PR’).innerHTML=
+‘<div class="g2" style="margin-bottom:12px">’+
+‘<div class="fg"><label class="fl">Пациент *</label><select class="fc" id="pr-pt">’+ptOpts(ptId)+’</select></div>’+
+‘<div class="fg"><label class="fl">Услуга *</label><select class="fc" id="pr-svc" onchange="updateProtTpl()">’+svcOpts(svcId)+’</select></div>’+
+‘</div>’+
+‘<div class="g2" style="margin-bottom:12px">’+
+‘<div class="fg"><label class="fl">Дата</label><input class="fc" id="pr-d" type="date" value="'+today()+'"></div>’+
+‘<div class="fg"><label class="fl">Время</label><input class="fc" id="pr-t" value="'+nowt()+'"></div>’+
+‘</div>’+
+‘<div class="fg"><label class="fl">Протокол выполненной услуги</label>’+
+‘<textarea class="fc" id="pr-body" rows="16" style="font-family:monospace;font-size:11px;line-height:1.7">’+esc(tplText)+’</textarea></div>’+
+‘<div class="fg"><label class="fl">Результат / Переносимость</label>’+
+‘<select class="fc" id="pr-res"><option>Хорошая переносимость, осложнений нет</option><option>Удовлетворительная переносимость</option><option>Требует наблюдения</option></select></div>’+
+‘<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_PR\')">Отмена</button><button class="btn bp bmd" onclick="saveProt()">💾 Сохранить протокол</button></div>’;
+om(‘M_PR’);
+}
+function updateProtTpl(){
+var svcId=document.getElementById(‘pr-svc’).value;
+var sv=DB(‘svcs’).find(function(s){return s.id===svcId;});
+if(!sv)return;
+var ptId=document.getElementById(‘pr-pt’).value;
+var pt=DB(‘pts’).find(function(p){return p.id===ptId;});
+var tpl=PROT_TPL[sv.cat]||PROT_TPL[‘Процедуры’];
+tpl=tpl.replace(’[ДАТА]’,today()).replace(’[ВРЕМЯ]’,nowt()).replace(’[ВРАЧ]’,sv.doctor||CU.name).replace(’[ПАЦИЕНТ]’,pt?pt.fam+’ ‘+pt.nam:’’).replace(’[УСЛУГА]’,sv.name);
+document.getElementById(‘pr-body’).value=tpl;
+}
+function saveProt(){
+var ptId=document.getElementById(‘pr-pt’).value,svcId=document.getElementById(‘pr-svc’).value;
+if(!ptId){toast(‘⚠ Выберите пациента’,‘err’);return;}
+var sv=DB(‘svcs’).find(function(s){return s.id===svcId;});
+var r={id:uid(‘r’),ptId:ptId,svcId:svcId,svcName:sv?sv.name:’’,svcCat:sv?sv.cat:’’,date:document.getElementById(‘pr-d’).value||today(),time:document.getElementById(‘pr-t’).value||nowt(),body:document.getElementById(‘pr-body’).value,result:document.getElementById(‘pr-res’).value};
+var prots=DB(‘prots’);prots.unshift(r);DBs(‘prots’,prots);
+cm(‘M_PR’);toast(‘✅ Протокол сохранён’,‘ok’);
+if(document.getElementById(‘p-prots’).classList.contains(‘on’))rProts();
+}
+function rProts(){
+var prots=DB(‘prots’),pts=DB(‘pts’),svcs=DB(‘svcs’);
+var rows=’’;
+if(!prots.length)rows=’<tr><td colspan="5"><div class="empty"><div class="ei">📄</div><div class="et">Протоколов нет</div><div class="es">Создайте первый протокол при оформлении приёма</div></div></td></tr>’;
+else prots.forEach(function(r){
+var pt=pts.find(function(p){return p.id===r.ptId;});
+var sv=svcs.find(function(s){return s.id===r.svcId;});
+rows+=’<tr onclick="viewProt(\''+r.id+'\')">’+
+‘<td>’+fmtD(r.date)+’ ‘+esc(r.time||’’)+’</td>’+
+‘<td><div style="display:flex;align-items:center;gap:7px"><div class="av av28" style="background:'+(pt?ptGr(pt.id):'#aaa')+'">’+(pt?ini(pt.fam+’ ‘+pt.nam):’?’)+’</div>’+esc(pt?pt.fam+’ ‘+pt.nam:’—’)+’</div></td>’+
+‘<td>’+esc(sv?sv.name:r.svcName||’—’)+’</td>’+
+‘<td><span class="badge bs" style="font-size:10px">’+esc(r.svcCat||’—’)+’</span></td>’+
+‘<td style="text-align:right"><button class="btn bd2 bxs" onclick="event.stopPropagation();delProt(\''+r.id+'\')">🗑</button></td></tr>’;
+});
+document.getElementById(‘p-prots’).innerHTML=
+‘<div class="ph"><div><div class="pht">Протоколы</div><div class="phs">’+prots.length+’ протокол’+(prots.length===1?’’:prots.length<5?‘а’:‘ов’)+’</div></div>’+
+‘<div class="pha"><button class="btn bp blg" onclick="openProt()">+ Создать</button></div></div>’+
+‘<div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Дата</th><th>Пациент</th><th>Услуга</th><th>Категория</th><th></th></tr></thead><tbody>’+rows+’</tbody></table></div>’;
+}
+function viewProt(id){
+var r=DB(‘prots’).find(function(x){return x.id===id;});if(!r)return;
+var pt=DB(‘pts’).find(function(p){return p.id===r.ptId;});
+var sv=DB(‘svcs’).find(function(s){return s.id===r.svcId;});
+alert(‘Протокол: ‘+(sv?sv.name:r.svcName)+’\nПациент: ‘+(pt?pt.fam+’ ‘+pt.nam:’—’)+’\nДата: ‘+fmtD(r.date)+’\n\n’+r.body);
+}
+function delProt(id){confirm2(‘Удалить протокол?’,‘Протокол будет удалён.’,function(){DBs(‘prots’,DB(‘prots’).filter(function(x){return x.id!==id;}));rProts();toast(‘🗑 Удалён’);});}
+
+// SERVICES
+function rSvcs(){
+var svcs=DB(‘svcs’);
+var cats={};svcs.forEach(function(s){var c=s.cat||‘Прочее’;if(!cats[c])cats[c]=0;cats[c]++;});
+var rows=’’;
+if(!svcs.length)rows=’<tr><td colspan="5"><div class="empty"><div class="ei">🔧</div><div class="et">Услуг нет</div></div></td></tr>’;
+else svcs.forEach(function(s){
+rows+=’<tr>’+
+‘<td><span class="badge bs" style="font-size:10px;font-family:monospace">’+esc(s.code||’—’)+’</span></td>’+
+‘<td><div style="font-weight:600;font-size:12px">’+esc(s.name)+’</div></td>’+
+‘<td><span class="badge bb" style="font-size:10px">’+esc(s.cat||’—’)+’</span></td>’+
+‘<td>’+esc(s.doctor||’—’)+’</td>’+
+‘<td>’+esc(s.dur||’—’)+’ мин</td>’+
+‘<td>’+(s.active?’<span class="badge bg">Активна</span>’:’<span class="badge br">Отключена</span>’)+’</td>’+
+‘<td onclick="event.stopPropagation()" style="text-align:right">’+
+‘<button class="btn bg2 bxs" onclick="editSvc(\''+s.id+'\')">✏️</button> ‘+
+‘<button class="btn bg2 bxs" onclick="toggleSvc(\''+s.id+'\')">’+(!s.active?‘✅’:‘🚫’)+’</button> ‘+
+‘<button class="btn bg2 bxs" onclick="delSvc(\''+s.id+'\')">🗑</button></td></tr>’;
+});
+document.getElementById(‘p-svcs’).innerHTML=
+‘<div class="ph"><div><div class="pht">Услуги</div><div class="phs">’+svcs.length+’ услуг · ‘+Object.keys(cats).length+’ категорий</div></div>’+
+‘<div class="pha"><button class="btn bs2 bmd" onclick="resetSvcs()">↺ Сброс</button><button class="btn bp blg" onclick="addSvc()">+ Добавить</button></div></div>’+
+‘<div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Код</th><th>Название</th><th>Категория</th><th>Врач</th><th>Длит.</th><th>Статус</th><th></th></tr></thead><tbody>’+rows+’</tbody></table></div>’;
+}
+function svcForm(px,d){
+d=d||{};
+return’<div class="fg"><label class="fl">Название *</label><input class="fc" id="'+px+'-name" value="'+esc(d.name||'')+'" placeholder="Название услуги"></div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Код МКБ / услуги</label><input class="fc" id="'+px+'-code" value="'+esc(d.code||'')+'" placeholder="А11.02.002"></div>’+
+‘<div class="fg"><label class="fl">Категория</label><select class="fc" id="'+px+'-cat"><option’+(d.cat===‘Консультации’?’ selected’:’’)+’>Консультации</option><option’+(d.cat===‘Процедуры’?’ selected’:’’)+’>Процедуры</option><option’+(d.cat===‘Диагностика’?’ selected’:’’)+’>Диагностика</option><option’+(d.cat===‘Массаж’?’ selected’:’’)+’>Массаж</option><option’+(d.cat===‘Физиотерапия’?’ selected’:’’)+’>Физиотерапия</option><option’+(d.cat===‘Хирургия’?’ selected’:’’)+’>Хирургия</option></select></div></div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Врач / специалист</label><input class="fc" id="'+px+'-doctor" value="'+esc(d.doctor||'')+'" placeholder="Шкарпов А.А."></div>’+
+‘<div class="fg"><label class="fl">Длительность (мин)</label><input class="fc" id="'+px+'-dur" type="number" value="'+(d.dur||30)+'" min="5" step="5"></div></div>’;
+}
+function gSF(px){function v(id){var e=document.getElementById(px+’-’+id);return e?e.value.trim():’’;}return{name:v(‘name’),code:v(‘code’),cat:v(‘cat’),doctor:v(‘doctor’),dur:parseInt(v(‘dur’))||30};}
+function addSvc(){document.getElementById(‘MB_SV’).innerHTML=svcForm(‘as’)+’<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_SV\')">Отмена</button><button class="btn bp bmd" onclick="saveSvc()">💾 Сохранить</button></div>’;om(‘M_SV’);}
+function saveSvc(){var d=gSF(‘as’);if(!d.name){toast(‘⚠ Укажите название’,‘err’);return;}var svcs=DB(‘svcs’);svcs.push(Object.assign({},d,{id:uid(‘s’),active:true}));DBs(‘svcs’,svcs);cm(‘M_SV’);rSvcs();toast(‘✅ Услуга добавлена’,‘ok’);}
+function editSvc(id){
+var s=DB(‘svcs’).find(function(x){return x.id===id;});if(!s)return;
+document.getElementById(‘MB_SV’).innerHTML=’<input type="hidden" id="es-id" value="'+id+'">’+svcForm(‘es’,s)+
+‘<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_SV\')">Отмена</button><button class="btn bp bmd" onclick="updSvc()">💾 Сохранить</button></div>’;
+om(‘M_SV’);
+}
+function updSvc(){var id=document.getElementById(‘es-id’).value,d=gSF(‘es’);if(!d.name){toast(‘⚠ Укажите название’,‘err’);return;}var svcs=DB(‘svcs’);for(var i=0;i<svcs.length;i++)if(svcs[i].id===id){Object.assign(svcs[i],d);break;}DBs(‘svcs’,svcs);cm(‘M_SV’);rSvcs();toast(‘✅ Обновлено’,‘ok’);}
+function toggleSvc(id){var svcs=DB(‘svcs’);for(var i=0;i<svcs.length;i++)if(svcs[i].id===id){svcs[i].active=!svcs[i].active;break;}DBs(‘svcs’,svcs);rSvcs();}
+function delSvc(id){confirm2(‘Удалить услугу?’,‘Услуга будет удалена из справочника.’,function(){DBs(‘svcs’,DB(‘svcs’).filter(function(x){return x.id!==id;}));rSvcs();toast(‘🗑 Удалено’);});}
+function resetSvcs(){confirm2(‘Сбросить услуги?’,‘Все изменения будут потеряны. Услуги вернутся к исходным.’,function(){DBs(‘svcs’,SVCS_DEF);rSvcs();toast(‘↺ Услуги сброшены’);});}
+
+// STOCK
+function rStock(){
+var stk=DB(‘stk’);
+var rows=’’;
+if(!stk.length)rows=’<tr><td colspan="6"><div class="empty"><div class="ei">📦</div><div class="et">Склад пуст</div><div class="es">Добавьте первую позицию</div></div></td></tr>’;
+else stk.forEach(function(s){
+rows+=’<tr>’+
+‘<td style="font-weight:600">’+esc(s.name)+’</td>’+
+‘<td><span class="badge bs" style="font-size:10px">’+esc(s.cat||’—’)+’</span></td>’+
+‘<td style="font-family:monospace;font-size:11px;color:var(--mu)">’+esc(s.lot||’—’)+’</td>’+
+‘<td>’+fmtD(s.exp)+’</td>’+
+‘<td style="font-weight:700">’+esc(s.qty||’—’)+’</td>’+
+‘<td>’+sbadge(s.status||‘В наличии’)+’</td>’+
+‘<td onclick="event.stopPropagation()" style="text-align:right">’+
+‘<button class="btn bg2 bxs" onclick="delStock(\''+s.id+'\')">🗑</button></td></tr>’;
+});
+var warn=stk.filter(function(s){return s.status===‘Заканчивается’;}).length;
+document.getElementById(‘p-stock’).innerHTML=
+‘<div class="ph"><div><div class="pht">Склад</div><div class="phs">’+stk.length+’ позиций</div></div>’+
+‘<div class="pha"><button class="btn bp blg" onclick="addStock()">+ Приход</button></div></div>’+
+(warn?’<div class="al ala" style="margin-bottom:14px">⚠ ‘+warn+’ позиций заканчивается — нужен заказ!</div>’:’’)+
+‘<div class="card" style="overflow:hidden"><table class="tbl"><thead><tr><th>Наименование</th><th>Категория</th><th>Партия</th><th>Срок годности</th><th>Кол-во</th><th>Статус</th><th></th></tr></thead><tbody>’+rows+’</tbody></table></div>’;
+}
+function addStock(){
+document.getElementById(‘MB_SK’).innerHTML=
+‘<div class="fg"><label class="fl">Наименование *</label><input class="fc" id="sk-name" placeholder="Пробирки Regen Lab ACP®"></div>’+
+‘<div class="g3"><div class="fg"><label class="fl">Количество</label><input class="fc" id="sk-qty" type="number" placeholder="10"></div>’+
+‘<div class="fg"><label class="fl">Партия LOT</label><input class="fc" id="sk-lot" placeholder="L240301"></div>’+
+‘<div class="fg"><label class="fl">Срок годности</label><input class="fc" id="sk-exp" type="date"></div></div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Категория</label><select class="fc" id="sk-cat"><option>Расходные PRP</option><option>Расходные УЗИ</option><option>Анестетики</option><option>Антисептики</option><option>Перевязочные</option><option>Другое</option></select></div>’+
+‘<div class="fg"><label class="fl">Статус</label><select class="fc" id="sk-st"><option>В наличии</option><option>Заканчивается</option><option>Нет в наличии</option></select></div></div>’+
+‘<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_SK\')">Отмена</button><button class="btn bp bmd" onclick="saveStock()">📦 Оформить</button></div>’;
+om(‘M_SK’);
+}
+function saveStock(){
+var name=document.getElementById(‘sk-name’).value.trim();if(!name){toast(‘⚠ Укажите наименование’,‘err’);return;}
+var s={id:uid(‘sk’),name:name,qty:document.getElementById(‘sk-qty’).value,lot:document.getElementById(‘sk-lot’).value,exp:document.getElementById(‘sk-exp’).value,cat:document.getElementById(‘sk-cat’).value,status:document.getElementById(‘sk-st’).value};
+var stk=DB(‘stk’);stk.unshift(s);DBs(‘stk’,stk);cm(‘M_SK’);rStock();toast(‘✅ Добавлено’,‘ok’);
+}
+function delStock(id){confirm2(‘Удалить позицию?’,‘Позиция будет удалена со склада.’,function(){DBs(‘stk’,DB(‘stk’).filter(function(x){return x.id!==id;}));rStock();toast(‘🗑 Удалено’);});}
+
+// USERS
+function rUsers(){
+var users=DB(‘users’);
+var usrH=’’;
+if(!users.length)usrH=’<div class="empty" style="padding:24px"><div class="ei">👤</div><div class="et">Нет добавленных сотрудников</div><div class="es">Встроенные аккаунты: director, doctor, admin</div></div>’;
+else users.forEach(function(u){
+var rc=ROLES[u.role]||ROLES.doctor;
+usrH+=’<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--lt);margin-bottom:7px">’+
+‘<div class="av av34" style="background:'+rc.grad+'">’+ini(u.name)+’</div>’+
+‘<div style="flex:1"><div style="font-size:13px;font-weight:600">’+esc(u.name)+’</div>’+
+‘<div style="font-size:11px;color:var(--mu)">’+esc(u.login)+’ · ‘+rc.lbl+(u.pos?’ · ‘+esc(u.pos):’’)+’</div></div>’+
+‘<button class="btn bd2 bxs" onclick="delUser(\''+u.id+'\',\''+esc(u.login)+'\')">🗑</button></div>’;
+});
+document.getElementById(‘p-users’).innerHTML=
+‘<div class="ph"><div><div class="pht">Сотрудники</div><div class="phs">’+users.length+’ добавлено + 3 встроенных</div></div>’+
+‘<div class="pha"><button class="btn bp blg" onclick="addUser()">+ Добавить</button></div></div>’+
+‘<div class="gm2">’+
+‘<div class="card cp"><div class="sh">Сотрудники</div>’+usrH+’</div>’+
+‘<div class="card cp"><div class="sh">Встроенные аккаунты</div>’+
+‘<div class="al alb" style="margin-bottom:8px">Встроенные аккаунты нельзя удалить, но можно сменить пароль в Настройках.</div>’+
+[[‘director’,‘👑 Руководитель’],[‘doctor’,‘🩺 Врач’],[‘admin’,‘📋 Администратор’]].map(function(r){return’<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--lt)"><span style="font-family:monospace;font-weight:700">’+r[0]+’</span><span style="font-size:11px;color:var(--mu)">’+r[1]+’</span><span class="badge bs" style="font-size:10px;margin-left:auto">пароль: 1234</span></div>’;}).join(’’)+
+‘</div></div>’+
+‘<div class="card cp" style="margin-top:14px"><div class="sh">Матрица прав доступа</div>’+
+‘<table class="tbl"><thead><tr><th>Раздел</th><th>👑 Директор</th><th>🩺 Врач</th><th>📋 Админ</th></tr></thead><tbody>’+
+[[‘Дашборд’,‘✅’,‘✅’,‘✅’],[‘Расписание’,‘✅’,‘✅’,‘✅’],[‘Пациенты’,‘✅’,‘✅’,‘✅’],[‘ЭМК / Приём’,‘✅’,‘✅’,‘❌’],[‘Протоколы’,‘✅’,‘✅’,‘❌’],[‘Услуги’,‘✅’,‘✅’,‘❌’],[‘Склад’,‘✅’,‘❌’,‘❌’],[‘Сотрудники’,‘✅’,‘❌’,‘❌’],[‘Настройки’,‘✅’,‘❌’,‘❌’]].map(function(r){return’<tr><td><b>’+r[0]+’</b></td><td>’+r[1]+’</td><td>’+r[2]+’</td><td>’+r[3]+’</td></tr>’;}).join(’’)+
+‘</tbody></table></div>’;
+}
+function addUser(){
+document.getElementById(‘MB_US’).innerHTML=
+‘<div class="g2"><div class="fg"><label class="fl">ФИО *</label><input class="fc" id="au-name" placeholder="Иванов Павел Сергеевич"></div>’+
+‘<div class="fg"><label class="fl">Должность</label><input class="fc" id="au-pos" placeholder="Ортопед-травматолог"></div></div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Роль</label><select class="fc" id="au-role"><option value="doctor">🩺 Врач</option><option value="admin">📋 Администратор</option><option value="director">👑 Руководитель</option></select></div>’+
+‘<div class="fg"><label class="fl">Телефон</label><input class="fc" id="au-tel"></div></div>’+
+‘<div class="g2"><div class="fg"><label class="fl">Логин * (латиница)</label><input class="fc" id="au-login" placeholder="doctor2" autocomplete="off"></div>’+
+‘<div class="fg"><label class="fl">Пароль * (≥4 символа)</label><input class="fc" id="au-pass" type="password" autocomplete="new-password"></div></div>’+
+‘<div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_US\')">Отмена</button><button class="btn bp bmd" onclick="saveUser()">✅ Создать</button></div>’;
+om(‘M_US’);
+}
+function saveUser(){
+var name=document.getElementById(‘au-name’).value.trim();
+var login=document.getElementById(‘au-login’).value.trim().toLowerCase();
+var pass=document.getElementById(‘au-pass’).value||’’;
+if(!name||!login||pass.length<4){toast(‘⚠ Заполните все поля, пароль ≥4 символов’,‘err’);return;}
+if(BUILTIN[login]){toast(‘⚠ Логин занят встроенным аккаунтом’,‘err’);return;}
+var ex=lsG(‘mis_accs’,null)||{};
+if(ex[login]){toast(‘⚠ Логин уже занят’,‘err’);return;}
+var role=document.getElementById(‘au-role’).value||‘doctor’;
+var users=DB(‘users’);
+users.push({id:uid(‘u’),name:name,login:login,role:role,pos:document.getElementById(‘au-pos’).value.trim()});
+DBs(‘users’,users);
+ex[login]={pass:pass,role:role,name:name,ini:ini(name)};lsS(‘mis_accs’,ex);
+cm(‘M_US’);rUsers();toast(’✅ ‘+name+’ создан · логин: ’+login,‘ok’);
+}
+function delUser(id,login){
+confirm2(‘Удалить сотрудника?’,‘Аккаунт будет удалён.’,function(){
+DBs(‘users’,DB(‘users’).filter(function(u){return u.id!==id;}));
+var ex=lsG(‘mis_accs’,null)||{};delete ex[login];lsS(‘mis_accs’,ex);
+rUsers();toast(‘🗑 Удалён’);
+});
+}
+
+// SETTINGS
+function rSettings(){
+document.getElementById(‘p-settings’).innerHTML=
+‘<div class="ph"><div><div class="pht">Настройки</div></div></div>’+
+‘<div class="gm2">’+
+‘<div class="card cp"><div class="sh">Изменить пароль</div>’+
+‘<div class="fg"><label class="fl">Аккаунт</label><select class="fc" id="set-login"><option value="director">director (Руководитель)</option><option value="doctor">doctor (Врач)</option><option value="admin">admin (Администратор)</option></select></div>’+
+‘<div class="fg"><label class="fl">Новый пароль *</label><input class="fc" id="set-pass" type="password" placeholder="Минимум 4 символа" autocomplete="new-password"></div>’+
+‘<button class="btn bp bmd" onclick="changePass()">🔐 Сменить пароль</button></div>’+
+‘<div class="card cp"><div class="sh">Данные системы</div>’+
+‘<div class="al alb" style="margin-bottom:10px">Данные хранятся локально в браузере (localStorage). Для переноса на другое устройство экспортируйте базу.</div>’+
+‘<div style="display:flex;flex-direction:column;gap:8px">’+
+[‘pts’,‘vis’,‘prots’,‘svcs’,‘stk’,‘users’].map(function(k){var d=DB(k);return’<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--lt)"><span style="font-size:12px;font-weight:600">’+{pts:‘Пациенты’,vis:‘Визиты’,prots:‘Протоколы’,svcs:‘Услуги’,stk:‘Склад’,users:‘Сотрудники’}[k]+’</span><span class="badge bs">’+d.length+’</span></div>’;}).join(’’)+
+‘</div>’+
+‘<button class="btn bd2 bmd" style="margin-top:14px;width:100%" onclick="clearAll()">🗑 Очистить все данные</button></div>’+
+‘</div>’;
+}
+function changePass(){
+var login=document.getElementById(‘set-login’).value;
+var pass=document.getElementById(‘set-pass’).value||’’;
+if(pass.length<4){toast(‘⚠ Пароль должен быть ≥4 символов’,‘err’);return;}
+var ex=lsG(‘mis_accs’,null)||{};
+ex[login]=Object.assign({},BUILTIN[login],ex[login]||{},{pass:pass});
+lsS(‘mis_accs’,ex);
+toast(‘✅ Пароль для «’+login+’» изменён. Используйте новый при следующем входе.’,‘ok’);
+document.getElementById(‘set-pass’).value=’’;
+}
+function clearAll(){
+confirm2(‘Очистить все данные?’,‘Все пациенты, протоколы, визиты и склад будут удалены без возможности восстановления!’,function(){
+[‘pts’,‘vis’,‘prots’,‘stk’,‘users’].forEach(function(k){DBs(k,[]);});
+lsS(‘mis_accs’,null);
+toast(‘🗑 Данные очищены’);rDash();buildNav();
+});
+}
+</script>
+
+</body>
+</html>

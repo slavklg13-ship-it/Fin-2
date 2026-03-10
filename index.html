@@ -166,7 +166,7 @@ textarea.fc{resize:vertical;min-height:70px;line-height:1.6}
       <span class="llb">Пароль</span>
       <input type="password" class="li" id="LP" placeholder="Введите пароль" autocomplete="current-password">
       <div class="lerr" id="LERR">⚠ Неверный логин или пароль</div>
-      <button class="lbtn" id="LBTN" onclick="doLogin()">Войти в систему →</button>
+      <button class="lbtn" id="LBTN">Войти в систему →</button>
       <div class="lhint">По умолчанию: <b>director</b> / <b>1234</b><br>или <b>doctor</b> / <b>1234</b> · <b>admin</b> / <b>1234</b></div>
     </div>
   </div>
@@ -180,13 +180,13 @@ textarea.fc{resize:vertical;min-height:70px;line-height:1.6}
   </div>
   <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0">
     <div id="TB">
-      <div class="tbs"><span style="color:#aaa;font-size:12px">🔍</span><input type="text" placeholder="Поиск пациента..." oninput="tbSrch(this.value)"></div>
+      <div class="tbs"><span style="color:#aaa;font-size:12px">🔍</span><input type="text" placeholder="Поиск пациента..." id="TBSRCH"></div>
       <div style="flex:1"></div>
       <span class="tbr badge" id="TBROLE">—</span>
       <div style="display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid var(--bd)">
         <div class="av av28" id="TBAV">—</div>
         <span style="font-size:13px;font-weight:600;color:var(--dk)" id="TBNAME">—</span>
-        <button class="tbout" onclick="doLogout()">⎋ Выйти</button>
+        <button class="tbout" id="BTNOUT">⎋ Выйти</button>
       </div>
     </div>
     <div id="CT">
@@ -203,15 +203,15 @@ textarea.fc{resize:vertical;min-height:70px;line-height:1.6}
   </div>
 </div>
 
-<div class="ov" id="M_PA"><div class="modal mlg"><div class="mh"><div class="mht">➕ Новый пациент</div><button class="mx" onclick="cm('M_PA')">✕</button></div><div class="mb" id="MB_PA"></div></div></div>
-<div class="ov" id="M_PE"><div class="modal mlg"><div class="mh"><div class="mht">✏️ Редактировать пациента</div><button class="mx" onclick="cm('M_PE')">✕</button></div><div class="mb" id="MB_PE"></div></div></div>
-<div class="ov" id="M_PV"><div class="modal mmd"><div class="mh"><div class="mht" id="MB_PVT">Пациент</div><button class="mx" onclick="cm('M_PV')">✕</button></div><div class="mb" id="MB_PV"></div></div></div>
-<div class="ov" id="M_VA"><div class="modal mmd"><div class="mh"><div class="mht">📅 Новый приём</div><button class="mx" onclick="cm('M_VA')">✕</button></div><div class="mb" id="MB_VA"></div></div></div>
-<div class="ov" id="M_PR"><div class="modal mlg"><div class="mh"><div class="mht">📋 Протокол выполненной услуги</div><button class="mx" onclick="cm('M_PR')">✕</button></div><div class="mb" id="MB_PR"></div></div></div>
-<div class="ov" id="M_SV"><div class="modal mmd"><div class="mh"><div class="mht">🔧 Услуга</div><button class="mx" onclick="cm('M_SV')">✕</button></div><div class="mb" id="MB_SV"></div></div></div>
-<div class="ov" id="M_US"><div class="modal mmd"><div class="mh"><div class="mht">👤 Сотрудник</div><button class="mx" onclick="cm('M_US')">✕</button></div><div class="mb" id="MB_US"></div></div></div>
-<div class="ov" id="M_SK"><div class="modal mmd"><div class="mh"><div class="mht">📦 Приход на склад</div><button class="mx" onclick="cm('M_SK')">✕</button></div><div class="mb" id="MB_SK"></div></div></div>
-<div class="ov" id="M_OK"><div class="modal msm"><div class="mh"><div class="mht" id="OKT">Подтверждение</div><button class="mx" onclick="cm('M_OK')">✕</button></div><div class="mb" id="OKB"></div></div></div>
+<div class="ov" id="M_PA"><div class="modal mlg"><div class="mh"><div class="mht">➕ Новый пациент</div><button class="mx" data-close="M_PA">✕</button></div><div class="mb" id="MB_PA"></div></div></div>
+<div class="ov" id="M_PE"><div class="modal mlg"><div class="mh"><div class="mht">✏️ Редактировать пациента</div><button class="mx" data-close="M_PE">✕</button></div><div class="mb" id="MB_PE"></div></div></div>
+<div class="ov" id="M_PV"><div class="modal mmd"><div class="mh"><div class="mht" id="MB_PVT">Пациент</div><button class="mx" data-close="M_PV">✕</button></div><div class="mb" id="MB_PV"></div></div></div>
+<div class="ov" id="M_VA"><div class="modal mmd"><div class="mh"><div class="mht">📅 Новый приём</div><button class="mx" data-close="M_VA">✕</button></div><div class="mb" id="MB_VA"></div></div></div>
+<div class="ov" id="M_PR"><div class="modal mlg"><div class="mh"><div class="mht">📋 Протокол выполненной услуги</div><button class="mx" data-close="M_PR">✕</button></div><div class="mb" id="MB_PR"></div></div></div>
+<div class="ov" id="M_SV"><div class="modal mmd"><div class="mh"><div class="mht">🔧 Услуга</div><button class="mx" data-close="M_SV">✕</button></div><div class="mb" id="MB_SV"></div></div></div>
+<div class="ov" id="M_US"><div class="modal mmd"><div class="mh"><div class="mht">👤 Сотрудник</div><button class="mx" data-close="M_US">✕</button></div><div class="mb" id="MB_US"></div></div></div>
+<div class="ov" id="M_SK"><div class="modal mmd"><div class="mh"><div class="mht">📦 Приход на склад</div><button class="mx" data-close="M_SK">✕</button></div><div class="mb" id="MB_SK"></div></div></div>
+<div class="ov" id="M_OK"><div class="modal msm"><div class="mh"><div class="mht" id="OKT">Подтверждение</div><button class="mx" data-close="M_OK">✕</button></div><div class="mb" id="OKB"></div></div></div>
 <div class="tc" id="TC"></div>
 
 <script>
@@ -297,7 +297,7 @@ function om(id){var e=document.getElementById(id);if(e)e.classList.add('open');}
 function cm(id){var e=document.getElementById(id);if(e)e.classList.remove('open');}
 var _cb=null;
 function confirm2(t,msg,cb){document.getElementById('OKT').textContent=t;document.getElementById('OKB').innerHTML='<div class="al alr">⚠️ '+msg+'</div><div class="mf"><button class="btn bs2 bmd" onclick="cm(\'M_OK\')">Отмена</button><button class="btn bd2 bmd" onclick="_cb&&_cb();cm(\'M_OK\')">Удалить</button></div>';_cb=cb;om('M_OK');}
-document.addEventListener('click',function(e){if(e.target.classList.contains('ov'))e.target.classList.remove('open');});
+// handled in DOMContentLoaded
 
 function doLogin(){
   var u=(document.getElementById('LU').value||'').trim().toLowerCase();
@@ -316,7 +316,7 @@ function doLogin(){
   startApp();
 }
 function doLogout(){CU=null;document.getElementById('AP').classList.remove('show');document.getElementById('LG').classList.remove('hide');document.getElementById('LP').value='';}
-document.getElementById('LP').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
+// moved to DOMContentLoaded
 
 function startApp(){
   var rc=ROLES[CU.role]||ROLES.doctor;
@@ -880,6 +880,32 @@ lsS(‘mis_accs’,null);
 toast(‘🗑 Данные очищены’);rDash();buildNav();
 });
 }
+
+// === DOMContentLoaded bindings ===
+document.addEventListener(‘DOMContentLoaded’, function() {
+// Login button
+var lb = document.getElementById(‘LBTN’);
+if(lb) lb.addEventListener(‘click’, doLogin);
+
+// Password enter key
+var lp = document.getElementById(‘LP’);
+if(lp) lp.addEventListener(‘keydown’, function(e){ if(e.key===‘Enter’) doLogin(); });
+
+// Logout button
+var lo = document.getElementById(‘BTNOUT’);
+if(lo) lo.addEventListener(‘click’, doLogout);
+
+// Search bar
+var tbsrch = document.getElementById(‘TBSRCH’);
+if(tbsrch) tbsrch.addEventListener(‘input’, function(){ tbSrch(this.value); });
+
+// Modal close via data-close attribute
+document.addEventListener(‘click’, function(e) {
+var cl = e.target.closest(’[data-close]’);
+if(cl) cm(cl.getAttribute(‘data-close’));
+if(e.target.classList.contains(‘ov’)) e.target.classList.remove(‘open’);
+});
+});
 </script>
 
 </body>
